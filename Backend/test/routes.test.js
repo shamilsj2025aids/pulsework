@@ -266,6 +266,11 @@ describe('admin user CRUD routes', () => {
     expect(listing.status).toBe(200)
     expect(listing.body.data).toHaveLength(2)
 
+    const detail = await admin.get(`/api/users/${memberId}`)
+    expect(detail.status).toBe(200)
+    expect(detail.body.data.email).toBe('member@pulsework.test')
+    expect(detail.body.data).not.toHaveProperty('passwordHash')
+
     const updated = await admin.patch(`/api/users/${memberId}`).send({ name: 'Updated Member' })
     expect(updated.status).toBe(200)
     expect(updated.body.data.name).toBe('Updated Member')
