@@ -9,12 +9,14 @@ import authRoutes from './routes/auth.js'
 import chatRoutes from './routes/chat.js'
 import taskRoutes from './routes/tasks.js'
 import userRoutes from './routes/users.js'
+import { getAllowedOrigins } from './config/origins.js'
 
 const app = express()
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean)
+const allowedOrigins = getAllowedOrigins()
+
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1)
+}
 
 app.disable('x-powered-by')
 app.use(helmet())

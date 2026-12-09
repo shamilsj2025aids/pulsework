@@ -8,7 +8,7 @@
     "server": "node Backend/server.js",
     "server:dev": "node --watch Backend/server.js",
     "test": "npm run test:services && npm run test:routes",
-    "test:services": "node --test Backend/test/authService.test.js Backend/test/aiService.test.js",
+    "test:services": "node --test Backend/test/authService.test.js Backend/test/aiService.test.js Backend/test/origins.test.js",
     "test:routes": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand Backend/test/routes.test.js",
     "build": "vite build --config Frontend/vite.config.js",
     "lint": "eslint .",

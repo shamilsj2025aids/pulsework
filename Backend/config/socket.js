@@ -4,6 +4,7 @@ import User from '../models/User.js'
 import { getAuthCookieName, readAuthUserToken } from '../services/authService.js'
 import ChatMessage from '../models/ChatMessage.js'
 import { validateId } from '../middleware/request.js'
+import { getAllowedOrigins } from './origins.js'
 
 function messagePayload(message, senderName) {
   return {
@@ -71,10 +72,7 @@ async function sendChatMessage(io, socket, payload, acknowledge) {
 }
 
 export function attachSocketServer(httpServer, app) {
-  const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean)
+  const allowedOrigins = getAllowedOrigins()
   const io = new Server(httpServer, {
     cors: {
       origin: allowedOrigins,
