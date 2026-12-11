@@ -7,6 +7,7 @@ import {
   ChevronDown,
   CircleHelp,
   Command,
+  FileText,
   LayoutDashboard,
   ListTodo,
   LogOut,
@@ -23,6 +24,7 @@ import SystemBanner from './components/SystemBanner.jsx'
 import TaskCard from './components/TaskCard.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import AnalyticsView from './components/workspace/AnalyticsView.jsx'
+import DocumentsView from './components/workspace/DocumentsView.jsx'
 import SettingsView from './components/workspace/SettingsView.jsx'
 import AdminUsersView from './components/workspace/AdminUsersView.jsx'
 import ActivityView from './components/workspace/ActivityView.jsx'
@@ -41,6 +43,7 @@ import '../pages/pages.css'
 const navigation = [
   { label: 'Overview', path: '/', icon: LayoutDashboard },
   { label: 'Tasks', path: '/tasks', icon: ListTodo },
+  { label: 'Documents', path: '/documents', icon: FileText },
   { label: 'Activity', path: '/activity', icon: MessageSquare },
   { label: 'Analytics', path: '/analytics', icon: BarChart3 },
   { label: 'Settings', path: '/settings', icon: Settings2 },
@@ -49,6 +52,7 @@ const navigation = [
 const workspaceTitles = {
   '/': 'Overview',
   '/tasks': 'Tasks',
+  '/documents': 'Documents',
   '/activity': 'Activity',
   '/analytics': 'Analytics',
   '/settings': 'Settings',
@@ -509,6 +513,8 @@ function App() {
             />
           ) : path === '/analytics' ? (
             <AnalyticsView tasks={tasks} aiModel={aiModel} />
+          ) : path === '/documents' ? (
+            <DocumentsView aiModel={aiModel} />
           ) : path === '/settings' ? (
             <SettingsView
               workspaceName={workspaceName}
